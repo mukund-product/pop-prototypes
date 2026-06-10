@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POP PDP · Best Price Widget · v5 Prototypes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── Viewer shell ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.viewer-shell {
+  min-height: 100vh;
+  background: #000;
+  font-family: 'Inter', sans-serif;
+}
+
+.viewer-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #0a0a0d;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  gap: 20px;
+}
+
+.vh-brand { display: flex; align-items: center; gap: 12px; }
+.vh-logo {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(105deg,#5b34dc 0%,#3a1ea3 55%,#26107a 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 900; color: #fff; letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.vh-name { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+.vh-sub { font-size: 11px; color: #7d7d86; margin-top: 1px; }
+
+.tab-pills {
+  display: flex; gap: 6px;
+  background: #131318;
+  border-radius: 24px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.tab-pill {
+  padding: 7px 20px;
+  border-radius: 20px;
+  font-size: 12px; font-weight: 700;
+  color: #7d7d86;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.tab-pill.active { background: #7c5cff; color: #fff; }
+.tab-pill:hover:not(.active) { color: #fff; }
+
+.vh-badge {
+  font-size: 11px; color: #52525a;
+  text-align: right; line-height: 1.6;
+  flex-shrink: 0;
+}
+
+.proto-panel { display: none; }
+.proto-panel.active { display: block; }
+
+/* ── Shared prototype styles (v5a base) ── */
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;
+  --phone:#0a0a0d;
+  --surface:#131318;
+  --surface-2:#1b1b21;
+  --ink:#fff;
+  --ink-2:#b5b5bd;
+  --ink-3:#7d7d86;
+  --ink-4:#52525a;
+  --border:rgba(255,255,255,0.08);
+  --border-strong:rgba(255,255,255,0.14);
+  --purple:#7c5cff;
+  --purple-hi:#9477ff;
+  --purple-deep:#3a1ea3;
+  --purple-deeper:#240f6e;
+  --pop-grad:linear-gradient(105deg,#5b34dc 0%,#3a1ea3 55%,#26107a 100%);
+  --orange:#ff7a3d;
+  --coin:#f5a623;
+  --green:#34c759;
+  --green-soft:rgba(52,199,89,0.16);
+  --blue:#3b82f6;
+  --blue-soft:rgba(59,130,246,0.16);
+}
+body{
+  background:var(--bg);
+  font-family:'Inter',sans-serif;
+  font-feature-settings:'ss01','cv11';
+  letter-spacing:-0.01em;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 24px 60px;
+  gap:40px;
+}
+em{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-weight:600;
+  color:var(--purple-hi);
+}
+
+.lab-header{text-align:center;max-width:900px}
+.lab-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.18em;color:var(--purple-hi);text-transform:uppercase;margin-bottom:8px}
+.lab-header h1{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;margin-bottom:6px}
+.lab-header .lab-sub{font-size:13px;color:var(--ink-3);line-height:1.5}
+.lab-change-note{
+  display:inline-block;
+  margin-top:10px;
+  padding:6px 14px;
+  background:rgba(52,199,89,0.10);
+  border:1px solid rgba(52,199,89,0.22);
+  border-radius:20px;
+  font-size:11px;font-weight:600;color:var(--green);
+  letter-spacing:0.01em;
+}
+
+.phones{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+
+.phone{
+  width:360px;height:760px;
+  background:var(--phone);
+  border-radius:42px;
+  border:1px solid var(--border);
+  box-shadow:0 30px 60px rgba(0,0,0,0.7);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  flex-shrink:0;
+}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:28px;background:#000;border-radius:0 0 16px 16px;z-index:50}
+.statusbar{display:flex;justify-content:space-between;padding:14px 22px 4px;font-size:12px;font-weight:600;color:var(--ink);flex-shrink:0}
+.sb-right{display:flex;gap:5px;align-items:center}
+.sb-signal,.sb-wifi,.sb-batt{display:inline-block;width:14px;height:10px;background:var(--ink);border-radius:2px;opacity:0.9}
+.sb-batt{width:18px;height:10px;border-radius:2px;position:relative}
+.sb-batt::after{content:'';position:absolute;right:-4px;top:3px;width:3px;height:4px;background:var(--ink);border-radius:0 1px 1px 0;opacity:0.6}
+
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 10px;flex-shrink:0}
+.ab-left,.ab-right{display:flex;gap:10px;align-items:center}
+.ab-icon{width:36px;height:36px;border-radius:50%;background:var(--surface-2);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;flex-shrink:0}
+.ab-icon svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.coin-badge{position:relative;display:flex;align-items:center;gap:5px;background:rgba(245,166,35,0.14);border:1px solid rgba(245,166,35,0.30);border-radius:20px;padding:5px 10px 5px 8px;cursor:pointer}
+.coin-badge .coin-dot{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+.coin-badge span{font-size:12px;font-weight:700;color:var(--coin)}
+
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:80px}
+.screen::-webkit-scrollbar{width:0}
+
+.prod-img-wrap{margin:0;width:100%;aspect-ratio:4/3.2;background:linear-gradient(180deg,#fafaf6 0%,#ede9dc 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+.prod-img-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.prod-jar{width:130px;height:130px;background:linear-gradient(160deg,#f4e9d0 0%,#e2cca0 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid rgba(180,140,70,0.3);position:relative}
+.prod-jar-inner{text-align:center;padding:12px}
+.prod-jar-label{font-size:7.5px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#5c3d10;line-height:1.3}
+.prod-jar-brand{font-size:9px;font-weight:700;color:#8b5e22;margin-top:3px;letter-spacing:0.03em}
+.prod-img-pills{display:flex;gap:6px;position:absolute;bottom:10px;left:50%;transform:translateX(-50%)}
+.img-dot{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,0.2)}
+.img-dot.active{background:rgba(0,0,0,0.55);width:16px;border-radius:3px}
+.wishlist-btn{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.85);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.wishlist-btn svg{width:16px;height:16px;stroke:#ff3b5c;fill:none;stroke-width:2}
+
+.pdp-content{padding:14px 16px 0}
+.brand-tag{font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.prod-title{font-size:16px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-0.01em;margin-bottom:10px}
+
+.price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.price-main{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.price-mrp{font-size:14px;color:var(--ink-3);text-decoration:line-through}
+.price-save{font-size:11px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:6px;padding:2px 7px}
+
+/* Widget v4 — unchanged */
+.acq-widget-v4{
+  margin:0 0 14px 0;
+  border-radius:16px;
+  border:1px solid rgba(245,166,35,0.20);
+  background:linear-gradient(135deg,rgba(245,166,35,0.06) 0%,rgba(124,92,255,0.08) 100%);
+  overflow:hidden;
+  position:relative;
+}
+.aw-topstrip{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 14px 8px;
+  border-bottom:1px solid rgba(245,166,35,0.12);
+}
+.aw-coin-pill{
+  display:flex;align-items:center;gap:4px;
+  background:rgba(245,166,35,0.15);
+  border:1px solid rgba(245,166,35,0.28);
+  border-radius:20px;padding:3px 8px 3px 5px;flex-shrink:0;
+}
+.aw-coin-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:#fff;flex-shrink:0;}
+.aw-coin-pill span{font-size:10.5px;font-weight:700;color:var(--coin)}
+.aw-strip-label{font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.3}
+.aw-ladder{display:flex;align-items:center;gap:0;padding:12px 14px 10px;}
+.aw-now{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex-shrink:0;}
+.aw-now-price{font-size:20px;font-weight:800;letter-spacing:-0.03em;color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(125,125,134,0.5);}
+.aw-now-label{font-size:9.5px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;color:var(--ink-4);}
+.aw-arrow{flex:1;display:flex;align-items:center;justify-content:center;padding:0 8px;position:relative;}
+.aw-arrow-line{height:1px;width:100%;background:linear-gradient(90deg,rgba(125,125,134,0.3) 0%,rgba(245,166,35,0.5) 100%);position:relative;}
+.aw-trail{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;}
+.aw-trail-dot{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffd06b,#c86c00);opacity:0.7;flex-shrink:0;}
+.aw-trail-dot:nth-child(1){animation:trailDot 2.4s 0s ease-in-out infinite}
+.aw-trail-dot:nth-child(2){animation:trailDot 2.4s 0.6s ease-in-out infinite}
+.aw-trail-dot:nth-child(3){animation:trailDot 2.4s 1.2s ease-in-out infinite}
+@keyframes trailDot{0%,100%{opacity:0.4;transform:scale(0.8)}50%{opacity:0.9;transform:scale(1.2)}}
+.aw-arrowhead{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid rgba(245,166,35,0.55);flex-shrink:0;}
+.aw-dest{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex-shrink:0;}
+.aw-dest-price{font-size:24px;font-weight:900;letter-spacing:-0.03em;color:var(--coin);}
+.aw-dest-label{font-size:9.5px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;color:var(--green);}
+.aw-footer{display:flex;align-items:center;justify-content:space-between;padding:0 14px 12px;gap:8px;}
+.aw-subcopy{font-size:11px;font-weight:500;color:var(--ink-3);line-height:1.4;flex:1;}
+.aw-subcopy strong{color:var(--ink-2);font-weight:700}
+.aw-cta{display:inline-flex;align-items:center;gap:4px;background:transparent;border:1px solid rgba(148,119,255,0.40);border-radius:20px;padding:6px 12px;font-size:11px;font-weight:700;color:var(--purple-hi);cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;flex-shrink:0;transition:background 0.15s,border-color 0.15s;}
+.aw-cta:hover{background:rgba(148,119,255,0.10);border-color:rgba(148,119,255,0.60)}
+.aw-cta svg{width:10px;height:10px;fill:none;stroke:var(--purple-hi);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.delivery-row{display:flex;align-items:flex-start;gap:9px;padding:11px 16px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.del-icon{width:32px;height:32px;border-radius:8px;background:var(--surface-2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.del-icon svg{width:16px;height:16px;fill:none;stroke:var(--ink-2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.del-info{flex:1}
+.del-label{font-size:11px;font-weight:600;color:var(--ink-3);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.04em}
+.del-detail{font-size:12px;font-weight:500;color:var(--ink);line-height:1.4}
+.del-change{font-size:12px;font-weight:700;color:var(--purple-hi);cursor:pointer;flex-shrink:0;margin-top:1px}
+
+.trust-row{display:flex;gap:0;padding:11px 16px;border-bottom:1px solid var(--border)}
+.trust-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 6px;position:relative}
+.trust-item+.trust-item::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);height:32px;width:1px;background:var(--border)}
+.trust-icon{width:28px;height:28px;border-radius:8px;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
+.trust-icon svg{width:14px;height:14px;fill:none;stroke:var(--ink-2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.trust-label{font-size:10px;font-weight:500;color:var(--ink-3);text-align:center;line-height:1.3}
+
+.prod-desc{padding:12px 16px;border-bottom:1px solid var(--border)}
+.prod-desc .desc-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.prod-desc .desc-head svg{width:16px;height:16px;fill:none;stroke:var(--ink-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prod-desc .desc-body{font-size:12px;color:var(--ink-3);line-height:1.6;margin-top:9px}
+
+.rating-strip{display:flex;gap:16px;padding:11px 16px;border-bottom:1px solid var(--border);align-items:center}
+.rating-num{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:-0.02em}
+.stars-row{display:flex;gap:2px;margin-bottom:2px}
+.star{font-size:11px}
+.rating-count{font-size:11px;color:var(--ink-3)}
+.rating-bars{flex:1;display:flex;flex-direction:column;gap:4px}
+.rb-row{display:flex;align-items:center;gap:6px}
+.rb-label{font-size:9px;color:var(--ink-3);width:8px;text-align:right}
+.rb-track{flex:1;height:4px;background:var(--surface-2);border-radius:2px}
+.rb-fill{height:100%;background:var(--coin);border-radius:2px}
+
+/* Sticky CTA — no coin chip, just price */
+.sticky-cta{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--phone) 80%,transparent);padding:10px 14px 16px;display:flex;align-items:center;gap:10px;z-index:20}
+.cta-price-block{flex:1;display:flex;flex-direction:column;gap:2px}
+.cta-main-price{font-size:16px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;letter-spacing:-0.02em}
+.cta-sub-price{font-size:11px;color:var(--ink-3);text-decoration:line-through}
+.cta-add-btn{background:linear-gradient(90deg,#7c5cff,#5b34dc);border:none;border-radius:28px;padding:13px 28px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;letter-spacing:-0.01em;font-family:'Inter',sans-serif;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:8px}
+.cta-add-btn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.variant-label{text-align:center;margin-top:10px;font-size:11px;font-weight:600;color:var(--ink-4);letter-spacing:0.02em}
+.variant-label span{color:var(--purple-hi)}
+
+/* Bottom sheet */
+.scrim-static{position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:10;border-radius:42px;}
+.how-sheet{position:absolute;left:0;right:0;bottom:0;background:#17171c;border-radius:24px 24px 42px 42px;padding:0 0 24px;z-index:20;border-top:1px solid var(--border-strong);}
+.sheet-grip{width:36px;height:4px;border-radius:2px;background:var(--border-strong);margin:12px auto 0;}
+.sheet-header{padding:16px 18px 14px;border-bottom:1px solid var(--border);}
+.sheet-eyebrow{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple-hi);margin-bottom:5px;}
+.sheet-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;line-height:1.25;}
+.sheet-title em{font-size:inherit}
+.sheet-dest-callout{margin:14px 18px 0;padding:11px 14px;background:linear-gradient(105deg,rgba(91,52,220,0.18) 0%,rgba(38,16,122,0.22) 100%);border:1px solid rgba(124,92,255,0.25);border-radius:12px;display:flex;align-items:center;justify-content:space-between;}
+.sdc-label{font-size:11px;font-weight:600;color:var(--ink-3);line-height:1.35}
+.sdc-label strong{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+.sdc-price-block{text-align:right;flex-shrink:0}
+.sdc-dest-price{font-size:22px;font-weight:900;letter-spacing:-0.03em;color:var(--coin);line-height:1}
+.sdc-save-badge{font-size:10px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:5px;padding:2px 6px;margin-top:3px;display:inline-block}
+.sheet-steps{padding:14px 18px 4px;display:flex;flex-direction:column;gap:0;}
+.step-row{display:flex;gap:14px;position:relative;padding-bottom:16px;}
+.step-row:last-child{padding-bottom:0}
+.step-row:not(:last-child)::after{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1.5px;background:var(--border-strong);}
+.step-num{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;position:relative;z-index:1;}
+.step-num-1{background:linear-gradient(135deg,#5b34dc,#3a1ea3)}
+.step-num-2{background:linear-gradient(135deg,#c86c00,#f5a623)}
+.step-num-3{background:linear-gradient(135deg,#1a7a3a,#34c759)}
+.step-body{flex:1;padding-top:4px}
+.step-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px;line-height:1.3}
+.step-copy{font-size:11.5px;font-weight:400;color:var(--ink-3);line-height:1.5}
+.step-copy strong{color:var(--ink-2);font-weight:600}
+.step-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(91,52,220,0.18);border:1px solid rgba(124,92,255,0.28);border-radius:8px;padding:3px 8px;margin-top:6px;}
+.step-chip span{font-size:10.5px;font-weight:600;color:var(--purple-hi)}
+.earn-rate{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 10px;background:rgba(245,166,35,0.10);border:1px solid rgba(245,166,35,0.20);border-radius:9px;}
+.earn-rate .er-coin{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;color:#fff;flex-shrink:0}
+.earn-rate .er-label{font-size:10.5px;font-weight:600;color:var(--coin);line-height:1.3}
+.earn-rate .er-label span{color:var(--ink-3);font-weight:400}
+.redeem-callout{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 10px;background:var(--green-soft);border:1px solid rgba(52,199,89,0.22);border-radius:9px;}
+.redeem-callout svg{width:14px;height:14px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.redeem-callout span{font-size:10.5px;font-weight:600;color:var(--green);line-height:1.3}
+.sheet-disclaimer{margin:12px 18px 0;font-size:10px;font-weight:400;color:var(--ink-4);line-height:1.5;}
+.sheet-disclaimer a{color:var(--purple-hi);text-decoration:none;font-weight:500}
+.sheet-cta-row{padding:14px 18px 0;display:flex;flex-direction:column;gap:8px;}
+.sheet-cta-primary{width:100%;padding:14px;background:linear-gradient(90deg,#7c5cff,#5b34dc);border:none;border-radius:28px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;letter-spacing:-0.01em;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;}
+.sheet-cta-primary svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sheet-cta-secondary{font-size:12px;font-weight:500;color:var(--ink-3);text-align:center;cursor:pointer;}
+.sheet-cta-secondary span{color:var(--purple-hi);font-weight:600}
+
+.canvas-divider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink-4);font-size:10px;font-weight:600;min-width:32px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.55;align-self:center;}
+.canvas-divider svg{width:18px;height:18px;fill:none;stroke:var(--ink-4);stroke-width:1.5}
+.canvas-divider .tap-label{writing-mode:vertical-lr;transform:rotate(180deg)}
+
+
+/* ── v5b additions ── */
+.popcoin-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.30);border-radius:20px;padding:4px 10px 4px 7px;margin-bottom:12px;cursor:pointer;}
+.popcoin-chip .pc-label{font-size:12px;font-weight:700;color:#7eb8ff;}
+.popcoin-chip .coin-mini{width:15px;height:15px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;color:#fff;flex-shrink:0;}
+.acq-widget-v5b{margin:0 0 14px 0;border-radius:16px;border:1px solid rgba(245,166,35,0.20);background:linear-gradient(135deg,rgba(245,166,35,0.06) 0%,rgba(124,92,255,0.08) 100%);overflow:hidden;}
+.aw-now-5b{display:flex;flex-direction:column;align-items:flex-start;gap:4px;flex-shrink:0;}
+.aw-now-price-5b{font-size:20px;font-weight:800;letter-spacing:-0.03em;color:var(--ink);}
+.aw-now-chip{display:inline-flex;align-items:center;gap:3px;background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.28);border-radius:12px;padding:2px 7px 2px 5px;}
+.aw-now-chip .anc-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:800;color:#fff;flex-shrink:0;}
+.aw-now-chip span{font-size:9.5px;font-weight:700;color:#7eb8ff;}
+.aw-dest-5b{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.aw-dest-price-5b{font-size:24px;font-weight:900;letter-spacing:-0.03em;color:var(--coin);}
+.aw-dest-chip{display:inline-flex;align-items:center;gap:3px;background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.28);border-radius:12px;padding:2px 7px 2px 5px;}
+.aw-dest-chip .anc-dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:800;color:#fff;flex-shrink:0;}
+.aw-dest-chip span{font-size:9.5px;font-weight:700;color:var(--coin);}
+.aw-arrow-line-5b{height:1px;width:100%;background:linear-gradient(90deg,rgba(59,130,246,0.3) 0%,rgba(245,166,35,0.5) 100%);position:relative;}
+.sheet-header-flex{display:flex;align-items:flex-start;justify-content:space-between;}
+.sheet-header-text{flex:1;}
+.sheet-dismiss{font-size:11px;font-weight:600;color:#7d7d86;cursor:pointer;padding:2px 0;flex-shrink:0;margin-left:12px;margin-top:2px;}
+.cta-coin{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--coin);}
+.cta-coin-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#f5a623,#e8800a);display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="viewer-shell">
+
+  <div class="viewer-header">
+    <div class="vh-brand">
+      <div class="vh-logo">P</div>
+      <div>
+        <div class="vh-name">POP · PDP Best Price Widget</div>
+        <div class="vh-sub">Acquisition Prototype · v5 · June 2026</div>
+      </div>
+    </div>
+    <div class="tab-pills">
+      <button class="tab-pill active" onclick="switchTab('a', this)">v5a &mdash; Unlinked user</button>
+      <button class="tab-pill" onclick="switchTab('b', this)">v5b &mdash; Linked · 98 coins</button>
+    </div>
+    <div class="vh-badge">POP Shop · Growth<br>Draft · For review</div>
+  </div>
+
+  <div id="panel-a" class="proto-panel active">
+    <div class="lab-header">
+  <div class="lab-eyebrow">POP · PDP · Deferred Deeplink Acquisition · v5a</div>
+  <h1>Unlinked user — cold acquisition</h1>
+  <div class="lab-sub">
+    0 popcoins · No POP UPI linked · Cold deeplink entry.<br>
+    Pricing shows retail only. Widget educates on the ₹917 destination. Sheet asks to link.
+  </div>
+  <div class="lab-change-note">No popcoin chip in pricing · Sticky CTA: ₹1113 only · Widget + sheet: v4 unchanged</div>
+</div>
+
+<div class="phones">
+
+  <!-- PHONE A — PDP -->
+  <div>
+    <div class="phone" id="phoneA">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="sb-right">
+          <div class="sb-signal"></div><div class="sb-wifi"></div><div class="sb-batt"></div>
+        </div>
+      </div>
+      <div class="appbar">
+        <div class="ab-left">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
+        </div>
+        <div class="ab-right">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg></div>
+          <div class="coin-badge">
+            <div class="coin-dot">P</div>
+            <span>0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="prod-img-wrap">
+          <div class="prod-img-content">
+            <div class="prod-jar">
+              <div class="prod-jar-inner">
+                <div class="prod-jar-label">Almond Butter<br>With Jaggery<br>Crunchy</div>
+                <div class="prod-jar-brand">Two Brothers</div>
+              </div>
+            </div>
+          </div>
+          <div class="prod-img-pills">
+            <div class="img-dot active"></div><div class="img-dot"></div><div class="img-dot"></div>
+          </div>
+          <div class="wishlist-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path></svg></div>
+        </div>
+
+        <div class="pdp-content">
+          <div class="brand-tag">Two Brothers Organic Farms</div>
+          <div class="prod-title">Almond Butter With Jaggery Crunchy — 300gm</div>
+
+          <!-- Pricing: no popcoin chip -->
+          <div class="price-row">
+            <span class="price-main">₹1113</span>
+            <span class="price-mrp">₹1265</span>
+            <span class="price-save">12% off</span>
+          </div>
+
+          <!-- Widget: v4 unchanged -->
+          <div class="acq-widget-v4">
+            <div class="aw-topstrip">
+              <div class="aw-coin-pill">
+                <div class="aw-coin-dot">P</div>
+                <span>Popcoin savings</span>
+              </div>
+              <div class="aw-strip-label">Use POP UPI, price drops</div>
+            </div>
+            <div class="aw-ladder">
+              <div class="aw-now">
+                <div class="aw-now-price">₹1113</div>
+              </div>
+              <div class="aw-arrow">
+                <div class="aw-arrow-line">
+                  <div class="aw-trail">
+                    <div class="aw-trail-dot"></div>
+                    <div class="aw-trail-dot"></div>
+                    <div class="aw-trail-dot"></div>
+                  </div>
+                </div>
+                <div class="aw-arrowhead"></div>
+              </div>
+              <div class="aw-dest">
+                <div class="aw-dest-price">₹917</div>
+              </div>
+            </div>
+            <div class="aw-footer">
+              <div class="aw-subcopy"><strong>₹196 off</strong></div>
+              <button class="aw-cta">
+                How it works
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="delivery-row">
+          <div class="del-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+          <div class="del-info">
+            <div class="del-label">Delivery</div>
+            <div class="del-detail">Fri, 15th May · home · 21/7 22/7,<br>Konappana Agrahara, Elect…</div>
+          </div>
+          <div class="del-change">Change</div>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            <div class="trust-label">Secure<br>Payment</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg></div>
+            <div class="trust-label">Authentic<br>Products</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 102.13-9.36L1 10"></path></svg></div>
+            <div class="trust-label">Easy<br>Returns</div>
+          </div>
+        </div>
+
+        <div class="rating-strip">
+          <div>
+            <div class="rating-num">4.6</div>
+            <div class="stars-row"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star" style="opacity:0.5">⭐</span></div>
+            <div class="rating-count">284 reviews</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rb-row"><span class="rb-label">5</span><div class="rb-track"><div class="rb-fill" style="width:72%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">4</span><div class="rb-track"><div class="rb-fill" style="width:15%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">3</span><div class="rb-track"><div class="rb-fill" style="width:8%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">2</span><div class="rb-track"><div class="rb-fill" style="width:3%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">1</span><div class="rb-track"><div class="rb-fill" style="width:2%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="prod-desc">
+          <div class="desc-head">
+            <span>Product Details</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="desc-body">Made with hand-picked almonds and natural jaggery. No preservatives, no refined sugar — just slow-roasted crunch. Sourced from A2 farms in Pune.</div>
+        </div>
+      </div>
+
+      <!-- Sticky CTA: clean ₹1113 only, no coin chip -->
+      <div class="sticky-cta">
+        <div class="cta-price-block">
+          <div class="cta-main-price">₹1113</div>
+          <div class="cta-sub-price">MRP ₹1265</div>
+        </div>
+        <button class="cta-add-btn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add
+        </button>
+      </div>
+
+    </div>
+    <div class="variant-label">PDP · <span>Unlinked · No coin chip</span></div>
+  </div>
+
+  <div class="canvas-divider">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    <span class="tap-label">Tap</span>
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </div>
+
+  <!-- PHONE B — Sheet open -->
+  <div>
+    <div class="phone" id="phoneB">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="sb-right">
+          <div class="sb-signal"></div><div class="sb-wifi"></div><div class="sb-batt"></div>
+        </div>
+      </div>
+      <div class="appbar">
+        <div class="ab-left">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
+        </div>
+        <div class="ab-right">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg></div>
+          <div class="coin-badge">
+            <div class="coin-dot">P</div>
+            <span>0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" style="padding-bottom:0">
+        <div class="prod-img-wrap" style="aspect-ratio:4/2">
+          <div class="prod-img-content">
+            <div class="prod-jar">
+              <div class="prod-jar-inner">
+                <div class="prod-jar-label">Almond Butter<br>With Jaggery<br>Crunchy</div>
+                <div class="prod-jar-brand">Two Brothers</div>
+              </div>
+            </div>
+          </div>
+          <div class="wishlist-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path></svg></div>
+        </div>
+        <div class="pdp-content" style="padding-bottom:8px">
+          <div class="brand-tag">Two Brothers Organic Farms</div>
+          <div class="prod-title">Almond Butter With Jaggery Crunchy — 300gm</div>
+          <div class="price-row">
+            <span class="price-main">₹1113</span>
+            <span class="price-mrp">₹1265</span>
+            <span class="price-save">12% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrim-static"></div>
+
+      <!-- Sheet: v4 unchanged -->
+      <div class="how-sheet">
+        <div class="sheet-grip"></div>
+        <div class="sheet-header">
+          <div class="sheet-eyebrow">How it works</div>
+          <div class="sheet-title">Get this for <em>₹917</em>.</div>
+        </div>
+        <div class="sheet-dest-callout">
+          <div class="sdc-label"><strong>Target price</strong></div>
+          <div class="sdc-price-block">
+            <div class="sdc-dest-price">₹917</div>
+            <div class="sdc-save-badge">Save ₹196</div>
+          </div>
+        </div>
+        <div class="sheet-steps">
+          <div class="step-row">
+            <div class="step-num step-num-1">1</div>
+            <div class="step-body">
+              <div class="step-title">Link POP UPI</div>
+              <div class="step-copy">Any ID. Free. 30 sec.</div>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num step-num-2">2</div>
+            <div class="step-body">
+              <div class="step-title">Pay anywhere, earn</div>
+              <div class="step-copy">Any UPI via POP counts.</div>
+              <div class="earn-rate">
+                <div class="er-coin">P</div>
+                <div class="er-label">1 coin = ₹1</div>
+              </div>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-num step-num-3">3</div>
+            <div class="step-body">
+              <div class="step-title">Auto-discount</div>
+              <div class="redeem-callout">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>196 coins → ₹917 on this item</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-disclaimer"><a href="#">POP terms apply</a></div>
+        <div class="sheet-cta-row">
+          <button class="sheet-cta-primary">
+            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"></path></svg>
+            Link UPI &amp; start earning
+          </button>
+          <div class="sheet-cta-secondary"><span>Maybe later</span></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="variant-label">Sheet · <span>Unlinked · v4 unchanged</span></div>
+  </div>
+
+</div>
+  </div>
+
+  <div id="panel-b" class="proto-panel active" style="display:none">
+    <div class="lab-header">
+  <div class="lab-eyebrow">POP · PDP · v5b</div>
+  <h1>Linked user — 98 popcoins balance</h1>
+  <div class="lab-sub">
+    POP UPI already linked · 98 coins earned · Framing: stack toward max savings.<br>
+    Widget: ₹1015 NOW → ₹917 MAX, anchored on coin count not transaction count.
+  </div>
+  <div class="lab-change-note">Two-anchor widget · Step 1 "Done" state · Sheet: no CTA bar, "Got it" dismiss only</div>
+</div>
+
+<div class="phones">
+
+  <!-- PHONE A — PDP -->
+  <div>
+    <div class="phone" id="phoneA">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="sb-right">
+          <div class="sb-signal"></div><div class="sb-wifi"></div><div class="sb-batt"></div>
+        </div>
+      </div>
+      <div class="appbar">
+        <div class="ab-left">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
+        </div>
+        <div class="ab-right">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg></div>
+          <div class="coin-badge">
+            <div class="coin-dot">P</div>
+            <span>98</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen">
+        <div class="prod-img-wrap">
+          <div class="prod-img-content">
+            <div class="prod-jar">
+              <div class="prod-jar-inner">
+                <div class="prod-jar-label">Almond Butter<br>With Jaggery<br>Crunchy</div>
+                <div class="prod-jar-brand">Two Brothers</div>
+              </div>
+            </div>
+          </div>
+          <div class="prod-img-pills">
+            <div class="img-dot active"></div><div class="img-dot"></div><div class="img-dot"></div>
+          </div>
+          <div class="wishlist-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path></svg></div>
+        </div>
+
+        <div class="pdp-content">
+          <div class="brand-tag">Two Brothers Organic Farms</div>
+          <div class="prod-title">Almond Butter With Jaggery Crunchy — 300gm</div>
+
+          <!-- Pricing: with blue popcoin chip -->
+          <div class="price-row">
+            <span class="price-main">₹1015</span>
+            <span class="price-mrp">₹1265</span>
+            <span class="price-save">20% off</span>
+          </div>
+          <div class="popcoin-chip">
+            <div class="coin-mini">P</div>
+            <span class="pc-label">₹1015 + 98 popcoins today</span>
+          </div>
+
+          <!-- Widget v5b: two anchors, coin-count framing -->
+          <div class="acq-widget-v5b">
+            <div class="aw-topstrip">
+              <div class="aw-coin-pill">
+                <div class="aw-coin-dot">P</div>
+                <span>Your savings</span>
+              </div>
+              <div class="aw-strip-label">Keep paying, price drops more</div>
+            </div>
+
+            <div class="aw-ladder">
+              <!-- Left anchor: NOW (₹1015 / 🪙98) -->
+              <div class="aw-now">
+                <div class="aw-now-price">₹1015</div>
+                <div class="aw-now-chip">
+                  <div class="anc-dot">P</div>
+                  <span>98 coins</span>
+                </div>
+              </div>
+
+              <div class="aw-arrow">
+                <div class="aw-arrow-line">
+                  <div class="aw-trail">
+                    <div class="aw-trail-dot"></div>
+                    <div class="aw-trail-dot"></div>
+                    <div class="aw-trail-dot"></div>
+                  </div>
+                </div>
+                <div class="aw-arrowhead"></div>
+              </div>
+
+              <!-- Right anchor: MAX (₹917 / 🪙196) -->
+              <div class="aw-dest">
+                <div class="aw-dest-price">₹917</div>
+                <div class="aw-dest-chip">
+                  <div class="anc-dot">P</div>
+                  <span>196 coins</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="aw-footer">
+              <div class="aw-subcopy"><strong>₹98 saved today</strong> · ₹98 more to save</div>
+              <button class="aw-cta">
+                How it works
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="delivery-row">
+          <div class="del-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+          <div class="del-info">
+            <div class="del-label">Delivery</div>
+            <div class="del-detail">Fri, 15th May · home · 21/7 22/7,<br>Konappana Agrahara, Elect…</div>
+          </div>
+          <div class="del-change">Change</div>
+        </div>
+
+        <div class="trust-row">
+          <div class="trust-item">
+            <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+            <div class="trust-label">Secure<br>Payment</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path></svg></div>
+            <div class="trust-label">Authentic<br>Products</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 102.13-9.36L1 10"></path></svg></div>
+            <div class="trust-label">Easy<br>Returns</div>
+          </div>
+        </div>
+
+        <div class="rating-strip">
+          <div>
+            <div class="rating-num">4.6</div>
+            <div class="stars-row"><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star">⭐</span><span class="star" style="opacity:0.5">⭐</span></div>
+            <div class="rating-count">284 reviews</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rb-row"><span class="rb-label">5</span><div class="rb-track"><div class="rb-fill" style="width:72%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">4</span><div class="rb-track"><div class="rb-fill" style="width:15%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">3</span><div class="rb-track"><div class="rb-fill" style="width:8%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">2</span><div class="rb-track"><div class="rb-fill" style="width:3%"></div></div></div>
+            <div class="rb-row"><span class="rb-label">1</span><div class="rb-track"><div class="rb-fill" style="width:2%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="prod-desc">
+          <div class="desc-head">
+            <span>Product Details</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="desc-body">Made with hand-picked almonds and natural jaggery. No preservatives, no refined sugar — just slow-roasted crunch. Sourced from A2 farms in Pune.</div>
+        </div>
+      </div>
+
+      <!-- Sticky CTA: coin chip retained -->
+      <div class="sticky-cta">
+        <div class="cta-price-block">
+          <div class="cta-main-price">
+            ₹1015
+            <span style="color:var(--ink-3);font-weight:400;font-size:13px">+</span>
+            <div class="cta-coin">
+              <div class="cta-coin-dot">P</div>
+              98
+            </div>
+          </div>
+          <div class="cta-sub-price">MRP ₹1265</div>
+        </div>
+        <button class="cta-add-btn">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add
+        </button>
+      </div>
+
+    </div>
+    <div class="variant-label">PDP · <span>Linked · 98 coins</span></div>
+  </div>
+
+  <div class="canvas-divider">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    <span class="tap-label">Tap</span>
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </div>
+
+  <!-- PHONE B — Sheet open (linked variant) -->
+  <div>
+    <div class="phone" id="phoneB">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="sb-right">
+          <div class="sb-signal"></div><div class="sb-wifi"></div><div class="sb-batt"></div>
+        </div>
+      </div>
+      <div class="appbar">
+        <div class="ab-left">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
+        </div>
+        <div class="ab-right">
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+          <div class="ab-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 01-8 0"></path></svg></div>
+          <div class="coin-badge">
+            <div class="coin-dot">P</div>
+            <span>98</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen" style="padding-bottom:0">
+        <div class="prod-img-wrap" style="aspect-ratio:4/2">
+          <div class="prod-img-content">
+            <div class="prod-jar">
+              <div class="prod-jar-inner">
+                <div class="prod-jar-label">Almond Butter<br>With Jaggery<br>Crunchy</div>
+                <div class="prod-jar-brand">Two Brothers</div>
+              </div>
+            </div>
+          </div>
+          <div class="wishlist-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path></svg></div>
+        </div>
+        <div class="pdp-content" style="padding-bottom:8px">
+          <div class="brand-tag">Two Brothers Organic Farms</div>
+          <div class="prod-title">Almond Butter With Jaggery Crunchy — 300gm</div>
+          <div class="price-row">
+            <span class="price-main">₹1015</span>
+            <span class="price-mrp">₹1265</span>
+            <span class="price-save">20% off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrim-static"></div>
+
+      <!-- Sheet: linked variant — no CTA bar, "Got it" dismiss -->
+      <div class="how-sheet">
+        <div class="sheet-grip"></div>
+        <div class="sheet-header">
+          <div class="sheet-header-text">
+            <div class="sheet-eyebrow">How it works</div>
+            <div class="sheet-title">Keep earning, <em>₹917</em> is next.</div>
+          </div>
+          <div class="sheet-dismiss">Got it</div>
+        </div>
+
+        <div class="sheet-dest-callout">
+          <div class="sdc-label"><strong>Target price</strong></div>
+          <div class="sdc-price-block">
+            <div class="sdc-dest-price">₹917</div>
+            <div class="sdc-save-badge">Save ₹196</div>
+          </div>
+        </div>
+
+        <div class="sheet-steps">
+
+          <!-- Step 1 -->
+          <div class="step-row">
+            <div class="step-num step-num-2">1</div>
+            <div class="step-body">
+              <div class="step-title">Pay anywhere, earn</div>
+              <div class="step-copy">Any UPI via POP counts.</div>
+              <div class="earn-rate">
+                <div class="er-coin">P</div>
+                <div class="er-label">1 coin = ₹1</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-row">
+            <div class="step-num step-num-3">2</div>
+            <div class="step-body">
+              <div class="step-title">Auto-discount</div>
+              <div class="redeem-callout">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>196 coins → ₹917 on this item</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /how-sheet — no CTA row -->
+
+    </div>
+    <div class="variant-label">Sheet · <span>Linked · Step 1 done · No CTA bar</span></div>
+  </div>
+
+</div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(tab, el) {
+  document.querySelectorAll('.proto-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).style.display = 'block';
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
